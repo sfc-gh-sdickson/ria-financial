@@ -59,6 +59,11 @@ SAMPLES = [
     "Give me a Customer 360 brief for customer C000123.",
     "What is the sanctions screening false-positive rate by list source?",
     "Which models in the registry are past their validation date?",
+    "Show net fraud loss and recoveries by month as a line chart.",
+    "Chart the top 10 corridors by confirmed fraud rate this quarter as a bar chart.",
+    "Show open fraud cases by type and priority as a stacked bar chart.",
+    "What share of confirmed fraud comes from each funding method? Show it as a pie chart.",
+    "Plot the monthly count of confirmed fraud cases over the last 6 months as a line chart.",
 ]
 
 ANALYST = [

@@ -1,25 +1,27 @@
 {
-  "passed": 16,
-  "total": 16,
-  "run_at": "2026-11-23T18:27:44",
+  "passed": 19,
+  "total": 21,
+  "run_at": "2026-12-04T15:33:13",
   "questions": [
     {
       "n": 1,
       "question": "Which transfers in the last 7 days have the highest fraud probability?",
-      "passed": true,
+      "passed": false,
       "tools": [
+        "GetTransactionFraudScore",
         "GetTransactionFraudScore"
       ],
-      "seconds": 21
+      "seconds": 27
     },
     {
       "n": 2,
       "question": "Which customer accounts show the highest account-takeover risk this week?",
-      "passed": true,
+      "passed": false,
       "tools": [
+        "GetAccountTakeoverRisk",
         "GetAccountTakeoverRisk"
       ],
-      "seconds": 19
+      "seconds": 23
     },
     {
       "n": 3,
@@ -28,7 +30,7 @@
       "tools": [
         "GetSyntheticIdentityRisk"
       ],
-      "seconds": 17
+      "seconds": 16
     },
     {
       "n": 4,
@@ -37,7 +39,7 @@
       "tools": [
         "GetMuleBeneficiaries"
       ],
-      "seconds": 19
+      "seconds": 20
     },
     {
       "n": 5,
@@ -55,7 +57,7 @@
       "tools": [
         "GetAgentCollusionRisk"
       ],
-      "seconds": 22
+      "seconds": 20
     },
     {
       "n": 7,
@@ -64,7 +66,7 @@
       "tools": [
         "GetChargebackRisk"
       ],
-      "seconds": 20
+      "seconds": 18
     },
     {
       "n": 8,
@@ -73,7 +75,7 @@
       "tools": [
         "GetScamVictimAlerts"
       ],
-      "seconds": 22
+      "seconds": 21
     },
     {
       "n": 9,
@@ -82,7 +84,7 @@
       "tools": [
         "GetFraudRings"
       ],
-      "seconds": 16
+      "seconds": 17
     },
     {
       "n": 10,
@@ -91,7 +93,7 @@
       "tools": [
         "GetScreeningTriage"
       ],
-      "seconds": 24
+      "seconds": 22
     },
     {
       "n": 11,
@@ -101,17 +103,18 @@
         "FraudLossAnalytics",
         "system_execute_sql"
       ],
-      "seconds": 25
+      "seconds": 19
     },
     {
       "n": 12,
       "question": "How many alerts are open past 30 days, and which queue owns them?",
       "passed": true,
       "tools": [
+        "GetFraudOverview",
         "CaseAnalytics",
         "system_execute_sql"
       ],
-      "seconds": 16
+      "seconds": 24
     },
     {
       "n": 13,
@@ -121,7 +124,7 @@
         "ComplianceAnalytics",
         "system_execute_sql"
       ],
-      "seconds": 20
+      "seconds": 18
     },
     {
       "n": 14,
@@ -130,7 +133,7 @@
       "tools": [
         "GetCustomer360"
       ],
-      "seconds": 20
+      "seconds": 23
     },
     {
       "n": 15,
@@ -140,7 +143,7 @@
         "ScreeningAnalytics",
         "system_execute_sql"
       ],
-      "seconds": 14
+      "seconds": 15
     },
     {
       "n": 16,
@@ -150,6 +153,66 @@
         "GetModelRegistry"
       ],
       "seconds": 13
+    },
+    {
+      "n": 17,
+      "question": "Show net fraud loss and recoveries by month as a line chart.",
+      "passed": true,
+      "tools": [
+        "server_skill",
+        "FraudLossAnalytics",
+        "system_execute_sql",
+        "data_to_chart"
+      ],
+      "seconds": 21
+    },
+    {
+      "n": 18,
+      "question": "Chart the top 10 corridors by confirmed fraud rate this quarter as a bar chart.",
+      "passed": true,
+      "tools": [
+        "server_skill",
+        "TransferAnalytics",
+        "system_execute_sql",
+        "data_to_chart"
+      ],
+      "seconds": 21
+    },
+    {
+      "n": 19,
+      "question": "Show open fraud cases by type and priority as a stacked bar chart.",
+      "passed": true,
+      "tools": [
+        "CaseAnalytics",
+        "server_skill",
+        "system_execute_sql",
+        "data_to_chart"
+      ],
+      "seconds": 19
+    },
+    {
+      "n": 20,
+      "question": "What share of confirmed fraud comes from each funding method? Show it as a pie chart.",
+      "passed": true,
+      "tools": [
+        "server_skill",
+        "TransferAnalytics",
+        "system_execute_sql",
+        "data_to_chart"
+      ],
+      "seconds": 27
+    },
+    {
+      "n": 21,
+      "question": "Plot the monthly count of confirmed fraud cases over the last 6 months as a line chart.",
+      "passed": true,
+      "tools": [
+        "CaseAnalytics",
+        "server_skill",
+        "system_execute_sql",
+        "data_to_chart"
+      ],
+      "seconds": 18
     }
   ]
 }

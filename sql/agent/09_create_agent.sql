@@ -75,6 +75,21 @@ CREATE OR REPLACE AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.RIA_FINANCIAL_AGENT
       },
       {
         "question": "Which models in the registry are past their validation date?"
+      },
+      {
+        "question": "Show net fraud loss and recoveries by month as a line chart."
+      },
+      {
+        "question": "Chart the top 10 corridors by confirmed fraud rate this quarter as a bar chart."
+      },
+      {
+        "question": "Show open fraud cases by type and priority as a stacked bar chart."
+      },
+      {
+        "question": "What share of confirmed fraud comes from each funding method? Show it as a pie chart."
+      },
+      {
+        "question": "Plot the monthly count of confirmed fraud cases over the last 6 months as a line chart."
       }
     ]
   },

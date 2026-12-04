@@ -1,4 +1,4 @@
-"""Run the 16 sample questions through RIA_FINANCIAL_AGENT and check each one.
+"""Run the 21 sample questions through RIA_FINANCIAL_AGENT and check each one.
 
 A question passes when the expected tool was used, its result is non-empty (for the 10 model questions the score
 counts and ranked lists must be populated), and the agent wrote an answer.
@@ -36,6 +36,12 @@ QUESTIONS = [
     ("Give me a Customer 360 brief for customer C000123.", ["GetCustomer360"], {"customer_id": 0, "model_scores": {}}),
     ("What is the sanctions screening false-positive rate by list source?", ["ScreeningAnalytics"], None),
     ("Which models in the registry are past their validation date?", ["GetModelRegistry"], {"models": 0, "inventory": []}),
+    # Chart questions: pass when data_to_chart is called
+    ("Show net fraud loss and recoveries by month as a line chart.", ["data_to_chart"], None),
+    ("Chart the top 10 corridors by confirmed fraud rate this quarter as a bar chart.", ["data_to_chart"], None),
+    ("Show open fraud cases by type and priority as a stacked bar chart.", ["data_to_chart"], None),
+    ("What share of confirmed fraud comes from each funding method? Show it as a pie chart.", ["data_to_chart"], None),
+    ("Plot the monthly count of confirmed fraud cases over the last 6 months as a line chart.", ["data_to_chart"], None),
 ]
 
 

@@ -5,7 +5,7 @@
 
 # Questions to ask the agent
 
-The first 16 are the sample questions built into the agent spec and checked by `scripts/test_agent.py`.
+The first 21 are the sample questions built into the agent spec and checked by `scripts/test_agent.py`.
 
 | # | Question | Tool | Model |
 |---|---|---|---|
@@ -25,6 +25,11 @@ The first 16 are the sample questions built into the agent spec and checked by `
 | 14 | Give me a Customer 360 brief for customer C000123. | `GetCustomer360` | - |
 | 15 | What is the sanctions screening false-positive rate by list source? | `ScreeningAnalytics` | - |
 | 16 | Which models in the registry are past their validation date? | `GetModelRegistry` | - |
+| 17 | Show net fraud loss and recoveries by month as a line chart. | `FraudLossAnalytics` + `data_to_chart` | Line chart |
+| 18 | Chart the top 10 corridors by confirmed fraud rate this quarter as a bar chart. | `TransferAnalytics` + `data_to_chart` | Bar chart |
+| 19 | Show open fraud cases by type and priority as a stacked bar chart. | `CaseAnalytics` + `data_to_chart` | Stacked bar chart |
+| 20 | What share of confirmed fraud comes from each funding method? Show it as a pie chart. | `TransferAnalytics` + `data_to_chart` | Pie chart |
+| 21 | Plot the monthly count of confirmed fraud cases over the last 6 months as a line chart. | `CaseAnalytics` + `data_to_chart` | Line chart |
 
 ## More questions by area
 
@@ -63,6 +68,41 @@ The first 16 are the sample questions built into the agent spec and checked by `
 - Compare lifetime value and complaints by segment.
 - Which loyalty tier has the most lapsed customers?
 - Give me a Customer 360 brief for customer C000500.
+
+## Questions that generate charts
+
+**Line and area charts (trends)**
+- Show net fraud loss and recoveries by month as a line chart.
+- Plot the weekly count of confirmed fraud cases over the last 6 months.
+- Show daily failed logins from foreign IPs this month as an area chart.
+- Chart the average days to file a SAR by month.
+
+**Bar charts (rankings and comparisons)**
+- Show fraud loss rate by corridor this quarter as a bar chart.
+- Chart the top 10 agent locations by collusion risk score.
+- Show open alerts by queue as a horizontal bar chart.
+- Chart the most common NACHA return codes on bank-funded transfers.
+- Compare lifetime value by customer segment in a bar chart.
+- Show the sanctions screening false-positive rate by list source.
+
+**Stacked and grouped bars (breakdowns)**
+- Show open cases by type and priority as a stacked bar chart.
+- Compare confirmed fraud for card-funded vs bank-funded transfers by month.
+- Show alert volume by risk tier for each fraud model.
+- Chart complaints by segment and category.
+
+**Pie charts (share of total)**
+- What share of confirmed fraud comes from each funding method? Show it as a pie chart.
+- Show the mix of transfers by risk tier.
+- Break down open sanctions hits by list source as a pie chart.
+
+**Scatter charts (relationships)**
+- Plot transfer amount against fraud probability for the last 7 days.
+- Plot lifetime value against complaint count by customer.
+- Plot agent location transaction volume against collusion risk score.
+
+**KPI cards**
+- Give me KPI cards for open alerts, pending CTRs, SARs at risk, and fraud loss this month.
 
 ## How answers are labelled
 
